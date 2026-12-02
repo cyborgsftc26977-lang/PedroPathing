@@ -144,7 +144,7 @@ public class teste extends LinearOpMode {
         outtake.atualizar();
         outtake.atirar();
 
-        esperarComShooter(2000);
+        esperarComShooter(3000);
 
         if (!opModeIsActive()) return;
 
@@ -184,6 +184,14 @@ public class teste extends LinearOpMode {
             telemetry.addLine("SEGUINDO ESTACIONAMENTO 1");
             telemetry.update();
 
+            outtake.atualizar();
+            outtake.atirar();
+            outtake.atualizar();
+            sleep(3000);
+            intake.coletar();
+            sleep(2000);
+            intake.parar();
+
             if (!seguirCaminho(caminhoPath2)) return;
 
         } else {
@@ -193,6 +201,14 @@ public class teste extends LinearOpMode {
             telemetry.update();
 
             if (!seguirCaminho(caminhoSeguirOutroLado)) return;
+
+            outtake.atualizar();
+            outtake.atirar();
+            outtake.atualizar();
+            sleep(3000);
+            intake.coletar();
+            sleep(2000);
+            intake.parar();
 
             if (!seguirCaminho(caminhoEstacionar2)) return;
         }
