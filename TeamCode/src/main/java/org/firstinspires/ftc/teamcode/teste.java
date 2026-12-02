@@ -43,7 +43,6 @@ public class teste extends LinearOpMode {
     private final Pose lancar = poseFactory.of(55.6851, 7.9434, 90);
     private final Pose lancarControl1 = poseFactory.of(34.2953, 54.037, 0);
 
-    private final Pose path1 = poseFactory.of(55.6851, 7.9434, 90);
     private final Pose point2 = poseFactory.of(4.7629, 94.9123, 90);
     private final Pose point2Control1 = poseFactory.of(0.1685, 27.9587, 0);
     private final Pose point2Control2 = poseFactory.of(56.5175, 73.4835, 0);
@@ -61,7 +60,6 @@ public class teste extends LinearOpMode {
     private Path caminhoIntake2;
     private Path caminhoLancar;
 
-    private Path caminhoPath1;
     private Path caminhoPath2;
 
     private Path caminhoSeguirOutroLado;
@@ -109,13 +107,8 @@ public class teste extends LinearOpMode {
                 lancar
         ).constant(lancar);
 
-        caminhoPath1 = Paths.line(
-                lancar,
-                path1
-        ).constant(path1);
-
         caminhoPath2 = Paths.curve(
-                path1,
+                lancar,
                 point2Control1,
                 point2Control2,
                 point2
@@ -190,8 +183,6 @@ public class teste extends LinearOpMode {
             telemetry.addLine("APRILTAG ENCONTRADA");
             telemetry.addLine("SEGUINDO ESTACIONAMENTO 1");
             telemetry.update();
-
-            if (!seguirCaminho(caminhoPath1)) return;
 
             if (!seguirCaminho(caminhoPath2)) return;
 
